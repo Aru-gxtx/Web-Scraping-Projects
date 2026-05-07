@@ -20,9 +20,8 @@ This collection contains specialized web scraping solutions built with Scrapy, e
 
 1. **Choose a project** from the list below
 2. **Clone the repository**: `git clone <repository-url>`
-3. **Install dependencies**: `pip install -r requirements.txt`
-4. **Configure settings** in the project's `settings.py`
-5. **Run the spider**: `scrapy crawl <spider_name>`
+3. **Install Scrapy**: `pip install scrapy`
+4. **Run the spider**: `scrapy crawl <spider_name>`
 
 ## Available Projects
 
@@ -81,13 +80,22 @@ git clone https://github.com/Aru-gxtx/Scrapy-Web-Scraping-PROJECT-NAME.git
 cd Scrapy-Web-Scraping-PROJECT-NAME
 ```
 
-### Step 3: Install Dependencies
+### Step 3: Install Scrapy
 
 ```bash
-pip install -r requirements.txt
+pip install scrapy
 ```
 
-### Step 4: Run the Spider
+### Step 4: Install Extra Tools When Needed
+
+Some spiders use extra packages or runtime assets depending on the target site. Install only what the project needs:
+
+- **Scrapy middlewares**: `pip install scrapy-middlewares`
+- **Chromium headless**: install the browser stack used by that spider, then run `playwright install chromium` if the project uses Playwright
+- **Cookies file**: place the required session file such as `cookies.json` in the project root or the path expected by the spider
+- **Captcha solver API**: add the API key or token to the project settings or environment variables used by that spider
+
+### Step 5: Run the Spider
 
 ```bash
 scrapy crawl spider_name
@@ -99,9 +107,27 @@ Or to save output to a file:
 scrapy crawl spider_name -o output.json
 ```
 
-### Step 5: Review Output
+### Step 6: Review Output
 
 Check the generated output file (JSON, CSV, etc.) to verify the scraped data.
+
+## Spider-Specific Setup Guides
+
+### Scrapy Middlewares
+
+If a spider depends on middleware support, install the package and verify the middleware is enabled in that project's settings before running the crawl.
+
+### Chromium Headless
+
+For spiders that need a headless browser, install the browser dependency required by that project and make sure Chromium can run in headless mode on your machine.
+
+### Cookies File
+
+Some spiders require authenticated or persisted sessions. In those cases, save the cookies into a `.json` file and point the spider to that file before starting the crawl.
+
+### Captcha Solver API
+
+If a spider uses a captcha solver, add the API key for that service to the environment or configuration the spider reads from, then confirm the key is available before execution.
 
 ## Common Commands
 
